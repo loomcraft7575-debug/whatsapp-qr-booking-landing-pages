@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instant WhatsApp Appointment &amp; Quick-Order Starter — SpeedLead Open-Source</title>
+<meta name="description" content="0.3s Bilingual (English &amp; Arabic RTL) Mobile WhatsApp Appointment Booking &amp; QR Menu HTML Starter Template ($0/month static hosting).">
+<style>
+  :root {
+    --bg: #0b1120;
+    --brand: #0284c7;
+    --brand-dark: #0f172a;
+    --wa: #16a34a;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 16px 14px 40px;
+    line-height: 1.6;
+  }
+  .top-strip {
+    max-width: 480px;
+    margin: 0 auto 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    color: #cbd5e1;
+    font-size: 0.8rem;
+  }
+  .lang-toggle {
+    background: #1e293b;
+    color: #38bdf8;
+    border: 1px solid #334155;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .card {
+    max-width: 480px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.48);
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+    color: #ffffff;
+    padding: 24px 20px;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .hero h1 { font-size: 1.42rem; line-height: 1.25; margin-bottom: 5px; }
+  .hero p { font-size: 0.88rem; opacity: 0.9; }
+  .body { padding: 20px; }
+  .sec-label { font-size: 0.84rem; font-weight: 700; color: #334155; margin-bottom: 8px; display: block; }
+  .srv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 0.91rem;
+    transition: 0.12s;
+  }
+  .srv.active {
+    border-color: var(--brand);
+    background: #f0f9ff;
+    font-weight: 700;
+  }
+  .srv-tag { color: var(--brand); font-weight: 800; font-size: 0.84rem; white-space: nowrap; }
+  input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    margin-bottom: 9px;
+    font-size: 0.93rem;
+    font-family: inherit;
+  }
+  .wa-btn {
+    display: block;
+    width: 100%;
+    background: var(--wa);
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .wa-btn:hover { filter: brightness(1.05); }
+  .qr-footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 0.81rem;
+    color: var(--muted);
+  }
+  .pro-note {
+    max-width: 480px;
+    margin: 14px auto 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #94a3b8;
+  }
+  .pro-note a { color: #38bdf8; text-decoration: none; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="top-strip">
+    <span id="speedTag">⚡ 0.3s Mobile Booking Starter ($0/mo Hosting)</span>
+    <button class="lang-toggle" id="langBtn" onclick="toggleLanguage()">العربية (RTL)</button>
+  </div>
+
+  <div class="card">
+    <div class="hero">
+      <div class="badge" id="heroBadge">⭐ 4.9/5 Verified Local Business • Instant Confirmation</div>
+      <h1 id="heroName">Al-Noor Dental &amp; Specialty Clinic</h1>
+      <p id="heroSub">Book your appointment or consultation in 10 seconds directly via WhatsApp.</p>
+    </div>
+
+    <div class="body">
+      <span class="sec-label" id="step1Lbl">1. Tap to Select Service or Offer:</span>
+      <div id="servicesList"></div>
+
+      <span class="sec-label" id="step2Lbl" style="margin-top:12px;">2. Your Name &amp; Preferred Time / Table:</span>
+      <input type="text" id="clientName" placeholder="Full Name">
+      <input type="text" id="clientSlot" placeholder="Preferred Day &amp; Time (e.g. Today 6:30 PM)">
+
+      <button class="wa-btn" id="waSubmitBtn" onclick="submitWhatsAppBooking()">
+        💬 Send Instant Booking via WhatsApp
+      </button>
+
+      <div class="qr-footer">
+        <div id="qrCaption">
+          <strong>📱 Scan at Reception or Table</strong><br>
+          Share this fast mobile booking link on Google Maps, Instagram bio &amp; printed stands.
+        </div>
+        <img id="qrImg" width="74" height="74" alt="Booking QR Code" src="">
+      </div>
+    </div>
+  </div>
+
+  <div class="pro-note">
+    Powered by <a href="https://loomcraft7575-debug.github.io/3-auto-projects/b2b-studio/" target="_blank" rel="noopener">SpeedLead B2B Studio</a> •
+    Need all 5 Niche Templates (Clinic, QR Menu Cart, Real Estate, Shop, Legal) + 24h Setup?
+    <a href="https://payhip.com/b/oNG7X" target="_blank" rel="noopener">Get 20% Off w/ Code LAUNCH20 ↗</a>
+  </div>
+
+<script>
+// ============================================================================
+// EDIT YOUR BUSINESS DETAILS HERE (Zero Backend / $0 Monthly Hosting Forever)
+// ============================================================================
+const BUSINESS_CONFIG = {
+  whatsappDigits: "201000000000", // Replace with international WhatsApp digits (no '+' or spaces)
+  landingPageUrl: "https://loomcraft7575-debug.github.io/3-auto-projects/b2b-studio/",
+  en: {
+    badge: "⭐ 4.9/5 Verified Local Business • Instant Confirmation",
+    name: "Al-Noor Dental & Specialty Clinic",
+    sub: "Book your appointment or consultation in 10 seconds directly via WhatsApp.",
+    step1: "1. Tap to Select Service or Offer:",
+    step2: "2. Your Name & Preferred Time:",
+    namePh: "Your Full Name",
+    slotPh: "Preferred Day & Time (e.g. Today 6:30 PM)",
+    btn: "💬 Send Instant Booking via WhatsApp",
+    qrHtml: "<strong>📱 Scan at Reception or Table</strong><br>Add this 0.3s page to Google Maps, Instagram & printed QR stands.",
+    services: [
+      { title: "Initial Checkup & Consultation", tag: "Instant Slot" },
+      { title: "Teeth Cleaning & Whitening Offer", tag: "Save 20%" },
+      { title: "Same-Day Urgent Appointment", tag: "Priority Today" }
+    ]
+  },
+  ar: {
+    badge: "⭐ تقييم 4.9/5 • تأكيد فوري للمواعيد عبر واتساب",
+    name: "عيادة النور التخصصية لطب الأسنان",
+    sub: "احجز موعدك أو استشارتك في 10 ثوانٍ مباشرة عبر واتساب بدون انتظار.",
+    step1: "1. اختر الخدمة أو العرض المطلوب:",
+    step2: "2. الاسم والموعد المفضل:",
+    namePh: "الاسم الكريم",
+    slotPh: "الموعد المفضل (مثال: اليوم الساعة 6:30 مساءً)",
+    btn: "💬 إرسال الحجز مباشرة عبر واتساب",
+    qrHtml: "<strong>📱 امسح الكود للحجز السريع</strong><br>اربط الصفحة بخرائط جوجل وبايو إنستغرام وكود QR في الاستقبال.",
+    services: [
+      { title: "كشف واستشارة أولية شاملة", tag: "تأكيد فوري" },
+      { title: "عرض تنظيف وتبييض الأسنان", tag: "خصم 20%" },
+      { title: "حجز موعد طوارئ في نفس اليوم", tag: "متاح اليوم" }
+    ]
+  }
+};
+
+let currentLang = "en";
+let selectedIdx = 0;
+
+function renderWidget() {
+  const copy = BUSINESS_CONFIG[currentLang];
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+  document.getElementById("langBtn").textContent = currentLang === "ar" ? "English (LTR)" : "العربية (RTL)";
+  document.getElementById("heroBadge").textContent = copy.badge;
+  document.getElementById("heroName").textContent = copy.name;
+  document.getElementById("heroSub").textContent = copy.sub;
+  document.getElementById("step1Lbl").textContent = copy.step1;
+  document.getElementById("step2Lbl").textContent = copy.step2;
+  document.getElementById("clientName").placeholder = copy.namePh;
+  document.getElementById("clientSlot").placeholder = copy.slotPh;
+  document.getElementById("waSubmitBtn").textContent = copy.btn;
+  document.getElementById("qrCaption").innerHTML = copy.qrHtml;
+
+  const listEl = document.getElementById("servicesList");
+  listEl.innerHTML = copy.services.map((s, idx) => `
+    <div class="srv ${idx === selectedIdx ? 'active' : ''}" onclick="selectService(${idx})">
+      <span>${s.title}</span>
+      <span class="srv-tag">${s.tag}</span>
+    </div>
+  `).join("");
+
+  const qrTarget = encodeURIComponent(window.location.href.startsWith("http") ? window.location.href : BUSINESS_CONFIG.landingPageUrl);
+  document.getElementById("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${qrTarget}`;
+}
+
+function selectService(idx) {
+  selectedIdx = idx;
+  renderWidget();
+}
+
+function toggleLanguage() {
+  currentLang = currentLang === "en" ? "ar" : "en";
+  renderWidget();
+}
+
+function submitWhatsAppBooking() {
+  const copy = BUSINESS_CONFIG[currentLang];
+  const chosen = copy.services[selectedIdx].title;
+  const client = document.getElementById("clientName").value.trim() || (currentLang === "ar" ? "عميل عبر صفحة الحجز" : "Online Visitor");
+  const slot = document.getElementById("clientSlot").value.trim() || (currentLang === "ar" ? "أقرب موعد متاح" : "Earliest Available Slot");
+  const msg = currentLang === "ar"
+    ? `مرحباً ${copy.name}، أرغب في حجز:\n• الخدمة: ${chosen}\n• الاسم: ${client}\n• الموعد المفضل: ${slot}`
+    : `Hello ${copy.name}, I would like to book:\n• Service: ${chosen}\n• Name: ${client}\n• Preferred Time: ${slot}`;
+  window.open(`https://wa.me/${BUSINESS_CONFIG.whatsappDigits}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+renderWidget();
+</script>
+</body>
+</html>
